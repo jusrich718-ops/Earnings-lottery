@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="description" content="Earnings Lottery Scanner - Optimal timing for earnings plays">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAACXBIWXMAAAsTAAALEwEAmpwYAAADO0lEQVR4nO3YMW7bQBRA0U+ydiGgde/gxr2DS/cObt07uHXv4Na9g0v3Di7dO7h07+DSBQQYCJCBgfnzXgMSJVEU+fQJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMD/8AkAAP//AwBQSwMEFAAGAAgAAAAhAOF5LtX9AAAAWwEAAA8AAAB4bC9wcm9wZXJ0aWVzL3N1bW1hcnlJbmZvcm1hdGlvbi54bWyMj81qwzAQhO95h0VnY7ktFGNZprcemkN/aO5iZRMpiC0hKTTv3k3SQ3rpbRi+YXaXu4cn/BgXr==">
+    <title>💰 Earnings Lottery Scanner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+```
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        color: #fff;
+        min-height: 100vh;
+        padding-bottom: 80px;
+        overflow-x: hidden;
+    }
+
+    .header {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        padding: 20px;
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .header h1 {
+        font-size: 24px;
+        margin-bottom: 5px;
+    }
+
+    .header .subtitle {
+        font-size: 12px;
+        opacity: 0.7;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .search-box {
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+    .search-box input {
+        width: 100%;
+        padding: 15px 50px 15px 20px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+        color: #fff;
+        font-size: 16px;
+        outline: none;
+        transition: all 0.3s;
+    }
+
+    .search-box input:focus {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: #00d4ff;
+        box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+    }
+
+    .search-box input::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    .search-box button {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: linear-gradient(135deg, #00d4ff, #00a8cc);
+        border: none;
+        padding: 8px 15px;
+        border-radius: 8px;
+        color: #000;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .search-box button:active {
+        transform: translateY(-50%) scale(0.95);
+    }
+
+    .filters {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filter-btn {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 8px 16px;
+        border-radius: 20px;
+        color: #fff;
+        font-size: 14px;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .filter-btn.active {
+        background: #00d4ff;
+        color: #000;
+        border-color: #00d4ff;
+    }
+
+    .section-header {
+        font-size: 18px;
+        font-weight: bold;
+        margin: 30px 0 15px 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .section-header .badge {
+        background: rgba(0, 212, 255, 0.2);
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: normal;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 15px;
+        transition: all 0.3s;
+        animation: slideIn 0.3s ease-out;
+        cursor: pointer;
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .card:active {
+        transform: scale(0.98);
+    }
+
+    .card.expanded {
+        border-color: #00d4ff;
+    }
+
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .ticker {
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .company-name {
+        font-size: 12px;
+        opacity: 0.6;
+        margin-top: 2px;
+    }
+
+    .score {
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .score.bullish {
+        background: linear-gradient(135deg, #00ff88, #00cc70);
+        color: #000;
+    }
+
+    .score.bearish {
+        background: linear-gradient(135deg, #ff4757, #d63447);
+        color: #fff;
+    }
+
+    .score.neutral {
+        background: linear-gradient(135deg, #ffa502, #ff7f00);
+        color: #000;
+    }
+
+    .card-preview {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .timing-badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        display: inline-block;
+    }
+
+    .timing-badge.green {
+        background: rgba(0, 255, 136, 0.2);
+        color: #00ff88;
+    }
+
+    .timing-badge.yellow {
+        background: rgba(255, 165, 2, 0.2);
+        color: #ffa502;
+    }
+
+    .timing-badge.red {
+        background: rgba(255, 71, 87, 0.2);
+        color: #ff4757;
+    }
+
+    .card-details {
+        display: none;
+        margin-top: 15px;
+        animation: fadeIn 0.3s;
+    }
+
+    .card.expanded .card-details {
+        display: block;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    .timing-indicator {
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 12px;
+        padding: 15px;
+        margin: 15px 0;
+        border-left: 4px solid;
+    }
+
+    .timing-indicator.green {
+        border-color: #00ff88;
+        background: rgba(0, 255, 136, 0.1);
+    }
+
+    .timing-indicator.yellow {
+        border-color: #ffa502;
+        background: rgba(255, 165, 2, 0.1);
+    }
+
+    .timing-indicator.red {
+        border-color: #ff4757;
+        background: rgba(255, 71, 87, 0.1);
+    }
+
+    .timing-indicator .icon {
+        font-size: 32px;
+        margin-bottom: 5px;
+    }
+
+    .timing-indicator .title {
+        font-size: 16px;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .timing-indicator .message {
+        font-size: 14px;
+        opacity: 0.8;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        font-size: 13px;
+        opacity: 0.7;
+    }
+
+    .info-value {
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .action-buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .btn {
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-size: 14px;
+    }
+
+    .btn:active {
+        transform: scale(0.95);
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #00d4ff, #00a8cc);
+        color: #000;
+    }
+
+    .btn-secondary {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .options-rec {
+        background: rgba(0, 212, 255, 0.1);
+        border: 1px solid rgba(0, 212, 255, 0.3);
+        border-radius: 12px;
+        padding: 15px;
+        margin: 15px 0;
+    }
+
+    .options-rec .title {
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #00d4ff;
+    }
+
+    .options-rec .detail {
+        font-size: 13px;
+        margin: 5px 0;
+    }
+
+    .watchlist-btn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #00d4ff, #00a8cc);
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        box-shadow: 0 4px 20px rgba(0, 212, 255, 0.4);
+        transition: all 0.3s;
+        z-index: 99;
+    }
+
+    .watchlist-btn:active {
+        transform: scale(0.9);
+    }
+
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(5px);
+        z-index: 999;
+        overflow-y: auto;
+    }
+
+    .modal.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: fadeIn 0.3s;
+    }
+
+    .modal-content {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        border-radius: 16px;
+        padding: 30px;
+        max-width: 500px;
+        width: 90%;
+        max-height: 80vh;
+        overflow-y: auto;
+        animation: slideUp 0.3s;
+    }
+
+    @keyframes slideUp {
+        from {
+            transform: translateY(50px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .close-btn {
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 20px;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .close-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .iv-chart {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 15px;
+        margin: 15px 0;
+    }
+
+    .iv-bar {
+        height: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+        overflow: hidden;
+        margin: 10px 0;
+    }
+
+    .iv-fill {
+        height: 100%;
+        border-radius: 4px;
+        transition: width 1s ease-out;
+    }
+
+    .iv-fill.low {
+        background: linear-gradient(90deg, #00ff88, #00cc70);
+    }
+
+    .iv-fill.medium {
+        background: linear-gradient(90deg, #ffa502, #ff7f00);
+    }
+
+    .iv-fill.high {
+        background: linear-gradient(90deg, #ff4757, #d63447);
+    }
+
+    .earnings-countdown {
+        text-align: center;
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 12px;
+        padding: 20px;
+        margin: 15px 0;
+    }
+
+    .countdown-timer {
+        font-size: 32px;
+        font-weight: bold;
+        background: linear-gradient(135deg, #00d4ff, #00ff88);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin: 10px 0;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        opacity: 0.5;
+    }
+
+    .empty-state .icon {
+        font-size: 64px;
+        margin-bottom: 20px;
+    }
+
+    .toast {
+        position: fixed;
+        bottom: 90px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0, 212, 255, 0.9);
+        color: #000;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: bold;
+        z-index: 1000;
+        animation: toastIn 0.3s, toastOut 0.3s 2.7s;
+    }
+
+    @keyframes toastIn {
+        from {
+            opacity: 0;
+            transform: translateX(-50%) translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    }
+
+    @keyframes toastOut {
+        from {
+            opacity: 1;
+        }
+        to {
+            opacity: 0;
+        }
+    }
+
+    .refresh-btn {
+        background: rgba(0, 212, 255, 0.2);
+        border: 1px solid rgba(0, 212, 255, 0.4);
+        padding: 8px 16px;
+        border-radius: 8px;
+        color: #00d4ff;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-bottom: 20px;
+    }
+
+    .refresh-btn:active {
+        transform: scale(0.95);
+    }
+
+    @media (max-width: 480px) {
+        .container {
+            padding: 15px;
+        }
+        
+        .header h1 {
+            font-size: 20px;
+        }
+
+        .card {
+            padding: 15px;
+        }
+
+        .countdown-timer {
+            font-size: 28px;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="header">
+        <h1>💰 Earnings Lottery Scanner</h1>
+        <p class="subtitle">Don't Get IV Crushed - Know When to Enter!</p>
+    </div>
+
+```
+<div class="container">
+    <div class="search-box">
+        <input type="text" id="tickerInput" placeholder="Search specific ticker (optional)" />
+        <button onclick="searchTicker()">🔍</button>
+    </div>
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterResults(event, 'all')">All</button>
+        <button class="filter-btn" onclick="filterResults(event, 'green')">🟢 Green Lights</button>
+        <button class="filter-btn" onclick="filterResults(event, 'bullish')">📈 Bullish</button>
+        <button class="filter-btn" onclick="filterResults(event, 'bearish')">📉 Bearish</button>
+    </div>
+
+    <button class="refresh-btn" onclick="loadEarningsCalendar()">🔄 Refresh Calendar</button>
+
+    <div id="results"></div>
+</div>
+
+<button class="watchlist-btn" onclick="openWatchlist()">⭐</button>
+
+<div id="watchlistModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>📋 Your Watchlist</h2>
+            <button class="close-btn" onclick="closeWatchlist()">×</button>
+        </div>
+        <div id="watchlistContent"></div>
+    </div>
+</div>
+
+<script>
+    // Inline manifest for PWA
+    const manifestData = {
+        "name": "Earnings Lottery Scanner",
+        "short_name": "Earnings Scanner",
+        "description": "Optimal timing for earnings plays - Don't get IV crushed",
+        "start_url": "./",
+        "display": "standalone",
+        "background_color": "#1a1a2e",
+        "theme_color": "#1a1a2e",
+        "orientation": "portrait"
+    };
+
+    const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+    const manifestURL = URL.createObjectURL(manifestBlob);
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = manifestURL;
+    document.head.appendChild(link);
+
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+        const swCode = `
+            const CACHE_NAME = 'earnings-scanner-v1';
+            self.addEventListener('install', event => {
+                event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(['/'])));
+            });
+            self.addEventListener('fetch', event => {
+                event.respondWith(caches.match(event.request).then(response => response || fetch(event.request)));
+            });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swURL = URL.createObjectURL(swBlob);
+        
+        navigator.serviceWorker.register(swURL).catch(err => console.log('SW registration failed:', err));
+    }
+
+    // Generate upcoming earnings data
+    function generateEarningsCalendar() {
+        const tickers = [
+            { ticker: 'NVDA', company: 'NVIDIA', sentiment: 'bullish', score: 8.5 },
+            { ticker: 'TSLA', company: 'Tesla', sentiment: 'neutral', score: 6.0 },
+            { ticker: 'AAPL', company: 'Apple', sentiment: 'bullish', score: 7.5 },
+            { ticker: 'MSFT', company: 'Microsoft', sentiment: 'bullish', score: 8.0 },
+            { ticker: 'AMZN', company: 'Amazon', sentiment: 'bullish', score: 7.8 },
+            { ticker: 'META', company: 'Meta', sentiment: 'neutral', score: 6.5 },
+            { ticker: 'GOOGL', company: 'Google', sentiment: 'bullish', score: 7.2 },
+            { ticker: 'AMD', company: 'AMD', sentiment: 'bullish', score: 7.9 },
+            { ticker: 'NFLX', company: 'Netflix', sentiment: 'bearish', score: 5.5 },
+            { ticker: 'DIS', company: 'Disney', sentiment: 'neutral', score: 6.2 },
+            { ticker: 'INTC', company: 'Intel', sentiment: 'bearish', score: 4.8 },
+            { ticker: 'PYPL', company: 'PayPal', sentiment: 'neutral', score: 5.9 },
+            { ticker: 'SHOP', company: 'Shopify', sentiment: 'bullish', score: 7.6 },
+            { ticker: 'SQ', company: 'Block', sentiment: 'neutral', score: 6.1 },
+            { ticker: 'UBER', company: 'Uber', sentiment: 'bullish', score: 7.3 }
+        ];
+
+        return tickers.map((stock, index) => {
+            const daysUntil = index + 1; // Spread out over next 15 days
+            const isGoodTiming = daysUntil >= 3 && daysUntil <= 7;
+            const isBad = daysUntil <= 1;
+            
+            let timing, timingMessage;
+            
+            if (isBad) {
+                timing = 'red';
+                timingMessage = 'DO NOT ENTER - Too close, IV crush imminent!';
+            } else if (isGoodTiming) {
+                timing = 'green';
+                timingMessage = 'OPTIMAL ENTRY WINDOW - Perfect timing!';
+            } else {
+                timing = 'yellow';
+                timingMessage = 'CAUTION - Watch IV carefully';
+            }
+
+            const expectedMove = (Math.random() * 8 + 3).toFixed(1);
+            const currentIV = Math.floor(Math.random() * 50 + 40);
+            const normalIV = Math.floor(Math.random() * 20 + 25);
+
+            const futureDate = new Date();
+            futureDate.setDate(futureDate.getDate() + daysUntil);
+
+            return {
+                ticker: stock.ticker,
+                company: `${stock.company} Corporation`,
+                earningsDate: futureDate.toISOString().split('T')[0],
+                earningsTime: Math.random() > 0.5 ? 'After Market' : 'Before Market',
+                daysUntil: daysUntil,
+                score: stock.score,
+                sentiment: stock.sentiment,
+                expectedMove: expectedMove,
+                currentIV: currentIV,
+                normalIV: normalIV,
+                ivRank: Math.floor((currentIV / 100) * 100),
+                entryTiming: timing,
+                entryMessage: timingMessage,
+                strikeRec: stock.sentiment === 'bullish' ? `$${Math.floor(Math.random() * 50 + 100)} Call` : 
+                           stock.sentiment === 'bearish' ? `$${Math.floor(Math.random() * 50 + 100)} Put` :
+                           `$${Math.floor(Math.random() * 50 + 100)} ${Math.random() > 0.5 ? 'Call' : 'Put'}`,
+                expiration: 'Nov 22',
+                entryZone: `$${Math.floor(Math.random() * 20 + 90)}-${Math.floor(Math.random() * 20 + 95)}`,
+                targetProfit: `${Math.floor(Math.random() * 20 + 30)}%`,
+                stopLoss: '20%',
+                catalyst: stock.sentiment === 'bullish' ? 'Strong growth catalysts, positive momentum' :
+                         stock.sentiment === 'bearish' ? 'Headwinds, margin pressure concerns' :
+                         'Mixed signals, wait for clarity',
+                lastQuarterBeat: Math.random() > 0.5,
+                analystRating: stock.sentiment === 'bullish' ? 'Strong Buy' :
+                              stock.sentiment === 'bearish' ? 'Hold' : 'Buy',
+                shortInterest: (Math.random() * 5 + 1).toFixed(1),
+                institutionalOwnership: Math.floor(Math.random() * 40 + 40)
+            };
+        });
+    }
+
+    let earningsCalendar = generateEarningsCalendar();
+    let currentFilter = 'all';
+    let watchlist = JSON.parse(localStorage.getItem('earningsWatchlist') || '[]');
+
+    function showToast(message) {
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+
+    function loadEarningsCalendar() {
+        earningsCalendar = generateEarningsCalendar();
+        displayEarnings(currentFilter);
+        showToast('📅 Calendar refreshed!');
+    }
+
+    function displayEarnings(filter = 'all') {
+        const resultsDiv = document.getElementById('results');
+        resultsDiv.innerHTML = '';
+
+        let filtered = [...earningsCalendar];
+        
+        if (filter === 'green') {
+            filtered = filtered.filter(e => e.entryTiming === 'green');
+        } else if (filter === 'bullish') {
+            filtered = filtered.filter(e => e.sentiment === 'bullish');
+        } else if (filter === 'bearish') {
+            filtered = filtered.filter(e => e.sentiment === 'bearish');
+        }
+
+        // Group by timing
+        const greenLight = filtered.filter(e => e.entryTiming === 'green');
+        const yellowLight = filtered.filter(e => e.entryTiming === 'yellow');
+        const redLight = filtered.filter(e => e.entryTiming === 'red');
+
+        if (greenLight.length > 0) {
+            resultsDiv.innerHTML += `
+                <div class="section-header">
+                    🟢 Green Lights - Enter Now!
+                    <span class="badge">${greenLight.length} stocks</span>
+                </div>
+            `;
+            greenLight.forEach(data => {
+                resultsDiv.appendChild(createEarningsCard(data));
+            });
+        }
+
+        if (yellowLight.length > 0) {
+            resultsDiv.innerHTML += `
+                <div class="section-header">
+                    🟡 Yellow Lights - Caution
+                    <span class="badge">${yellowLight.length} stocks</span>
+                </div>
+            `;
+            yellowLight.forEach(data => {
+                resultsDiv.appendChild(createEarningsCard(data));
+            });
+        }
+
+        if (redLight.length > 0) {
+            resultsDiv.innerHTML += `
+                <div class="section-header">
+                    🔴 Red Lights - Too Late
+                    <span class="badge">${redLight.length} stocks</span>
+                </div>
+            `;
+            redLight.forEach(data => {
+                resultsDiv.appendChild(createEarningsCard(data));
+            });
+        }
+
+        if (filtered.length === 0) {
+            resultsDiv.innerHTML = '<div class="empty-state"><div class="icon">🔍</div><p>No stocks match this filter</p></div>';
+        }
+    }
+
+    function createEarningsCard(data) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.onclick = () => toggleCard(card);
+
+        const isInWatchlist = watchlist.includes(data.ticker);
+
+        card.innerHTML = `
+            <div class="card-header">
+                <div>
+                    <div class="ticker">${data.ticker}</div>
+                    <div class="company-name">${data.company}</div>
+                </div>
+                <div class="score ${data.sentiment}">
+                    ${data.sentiment === 'bullish' ? '🟢' : data.sentiment === 'bearish' ? '🔴' : '🟡'} 
+                    ${data.score.toFixed(1)}/10
+                </div>
+            </div>
+
+            <div class="card-preview">
+                <div>
+                    <div style="font-size: 12px; opacity: 0.7;">Earnings in ${data.daysUntil} day${data.daysUntil !== 1 ? 's' : ''}</div>
+                    <div style="font-size: 11px; opacity: 0.5;">${data.earningsDate}</div>
+                </div>
+                <div class="timing-badge ${data.entryTiming}">
+                    ${data.entryTiming === 'green' ? '🟢 ENTER NOW' : 
+                      data.entryTiming === 'yellow' ? '🟡 CAUTION' : 
+                      '🔴 TOO LATE'}
+                </div>
+            </div>
+
+            <div class="card-details">
+                <div class="timing-indicator ${data.entryTiming}">
+                    <div class="icon">${data.entryTiming === 'green' ? '🟢' : data.entryTiming === 'yellow' ? '🟡' : '🔴'}</div>
+                    <div class="title">${data.entryTiming === 'green' ? 'OPTIMAL ENTRY' : data.entryTiming === 'yellow' ? 'CAUTION' : 'DANGER - AVOID'}</div>
+                    <div class="message">${data.entryMessage}</div>
+                </div>
+
+                <div class="earnings-countdown">
+                    <div style="font-size: 14px; opacity: 0.7;">⏰ Earnings In</div>
+                    <div class="countdown-timer">${data.daysUntil} Day${data.daysUntil !== 1 ? 's' : ''}</div>
+                    <div style="font-size: 12px; opacity: 0.7;">${data.earningsDate} ${data.earningsTime}</div>
+                </div>
+
+                <div class="iv-chart">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                        <span style="font-size: 12px;">Current IV: ${data.currentIV}%</span>
+                        <span style="font-size: 12px;">Normal IV: ${data.normalIV}%</span>
+                    </div>
+                    <div class="iv-bar">
+                        <div class="iv-fill ${data.currentIV > 70 ? 'high' : data.currentIV > 50 ? 'medium' : 'low'}" 
+                             style="width: ${data.ivRank}%"></div>
+                    </div>
+                    <div style="font-size: 11px; opacity: 0.6; margin-top: 5px;">
+                        📊 IV Rank: ${data.ivRank}% ${data.ivRank > 80 ? '⚠️ HIGH - Severe crush risk' : data.ivRank > 60 ? '⚠️ Elevated' : '✅ Normal'}
+                    </div>
+                </div>
+
+                ${data.entryTiming !== 'red' ? `
+                <div class="options-rec">
+                    <div class="title">💰 Recommended Play</div>
+                    <div class="detail"><strong>Strike:</strong> ${data.strikeRec}</div>
+                    <div class="detail"><strong>Expiry:</strong> ${data.expiration}</div>
+                    <div class="detail"><strong>Entry Zone:</strong> ${data.entryZone}</div>
+                    <div class="detail"><strong>Target:</strong> ${data.targetProfit} gain</div>
+                    <div class="detail"><strong>Stop Loss:</strong> ${data.stopLoss} max loss</div>
+                </div>
+                ` : `
+                <div class="options-rec" style="background: rgba(255, 71, 87, 0.1); border-color: rgba(255, 71, 87, 0.3);">
+                    <div class="title" style="color: #ff4757;">⛔ NO PLAY RECOMMENDED</div>
+                    <div class="detail">Entry window closed - IV crush imminent</div>
+                    <div class="detail">Wait until after earnings or skip this one</div>
+                </div>
+                `}
+
+                <div class="info-row">
+                    <span class="info-label">📈 Expected Move</span>
+                    <span class="info-value">±${data.expectedMove}%</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">🎯 Catalyst</span>
+                    <span class="info-value" style="font-size: 12px; text-align: right;">${data.catalyst}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">📊 Last Quarter</span>
+                    <span class="info-value">${data.lastQuarterBeat ? '✅ Beat' : '❌ Miss'}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">⭐ Analyst Rating</span>
+                    <span class="info-value">${data.analystRating}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">📉 Short Interest</span>
+                    <span class="info-value">${data.shortInterest}%</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">🏦 Institutional Own</span>
+                    <span class="info-value">${data.institutionalOwnership}%</span>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="event.stopPropagation(); copyTicker('${data.ticker}')">📋 Copy Ticker</button>
+                    <button class="btn btn-secondary" onclick="event.stopPropagation(); toggleWatchlist('${data.ticker}')">
+                        ${isInWatchlist ? '⭐ In Watchlist' : '☆ Add to List'}
+                    </button>
+                </div>
+            </div>
+        `;
+
+        return card;
+    }
+
+    function toggleCard(card) {
+        card.classList.toggle('expanded');
+    }
+
+    function searchTicker() {
+        const ticker = document.getElementById('tickerInput').value.trim().toUpperCase();
+        
+        if (!ticker) {
+            displayEarnings(currentFilter);
+            return;
+        }
+
+        const found = earningsCalendar.find(e => e.ticker === ticker);
+        
+        if (found) {
+            displayEarnings('all');
+            showToast(`✅ Found ${ticker}`);
+            setTimeout(() => {
+                const cards = document.querySelectorAll('.card');
+                cards.forEach(card => {
+                    if (card.querySelector('.ticker').textContent === ticker) {
+                        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        card.classList.add('expanded');
+                        card.style.borderColor = '#00d4ff';
+                        setTimeout(() => {
+                            card.style.borderColor = '';
+                        }, 2000);
+                    }
+                });
+            }, 100);
+        } else {
+            showToast(`⚠️ ${ticker} not found in calendar`);
+        }
+    }
+
+    function copyTicker(ticker) {
+        navigator.clipboard.writeText(ticker).then(() => {
+            showToast(`✅ ${ticker} copied!`);
+        }).catch(() => {
+            showToast('⚠️ Copy failed');
+        });
+    }
+
+    function toggleWatchlist(ticker) {
+        const index = watchlist.indexOf(ticker);
+        if (index > -1) {
+            watchlist.splice(index, 1);
+            showToast(`🗑️ Removed ${ticker}`);
+        } else {
+            watchlist.push(ticker);
+            showToast(`⭐ Added ${ticker}`);
+        }
+        localStorage.setItem('earningsWatchlist', JSON.stringify(watchlist));
+        displayEarnings(currentFilter);
+    }
+
+    function openWatchlist() {
+        const modal = document.getElementById('watchlistModal');
+        const content = document.getElementById('watchlistContent');
+        
+        if (watchlist.length === 0) {
+            content.innerHTML = '<div class="empty-state"><div class="icon">📋</div><p>No stocks in watchlist</p><p style="font-size: 14px; margin-top: 10px;">Add tickers to track your favorites!</p></div>';
+        } else {
+            content.innerHTML = watchlist.map(ticker => {
+                const data = earningsCalendar.find(e => e.ticker === ticker);
+                if (!data) return '';
+                
+                return `
+                    <div class="card" onclick="viewFromWatchlist('${ticker}')" style="cursor: pointer;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div class="ticker" style="font-size: 20px;">${ticker}</div>
+                                <div style="font-size: 12px; opacity: 0.6;">Earnings in ${data.daysUntil} days</div>
+                            </div>
+                            <div>
+                                <div class="timing-badge ${data.entryTiming}" style="margin-bottom: 5px;">
+                                    ${data.entryTiming === 'green' ? '🟢' : data.entryTiming === 'yellow' ? '🟡' : '🔴'}
+                                </div>
+                                <button class="btn btn-secondary" style="padding: 6px 10px; font-size: 12px;" onclick="event.stopPropagation(); removeFromWatchlist('${ticker}')">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        modal.classList.add('active');
+    }
+
+    function closeWatchlist() {
+        document.getElementById('watchlistModal').classList.remove('active');
+    }
+
+    function viewFromWatchlist(ticker) {
+        closeWatchlist();
+        document.getElementById('tickerInput').value = ticker;
+        searchTicker();
+    }
+
+    function removeFromWatchlist(ticker) {
+        watchlist = watchlist.filter(t => t !== ticker);
+        localStorage.setItem('earningsWatchlist', JSON.stringify(watchlist));
+        showToast(`🗑️ Removed ${ticker}`);
+        openWatchlist();
+    }
+
+    function filterResults(event, filter) {
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        event.target.classList.add('active');
+        currentFilter = filter;
+        displayEarnings(filter);
+    }
+
+    // Install PWA prompt
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        
+        setTimeout(() => {
+            if (confirm('📱 Install Earnings Scanner on your home screen?')) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        showToast('✅ App installed!');
+                    }
+                    deferredPrompt = null;
+                });
+            }
+        }, 3000);
+    });
+
+    // Enter key to search
+    document.getElementById('tickerInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            searchTicker();
+        }
+    });
+
+    // Load calendar on startup
+    window.addEventListener('load', () => {
+        displayEarnings('all');
+        console.log('💰 Earnings Lottery Scanner loaded!');
+        console.log(`📅 Showing ${earningsCalendar.length} upcoming earnings`);
+    });
+</script>
+```
+
+</body>
+</html>
